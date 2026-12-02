@@ -31,6 +31,7 @@ import com.bytedance.tools.codelocator.model.ShowInfo;
 import com.bytedance.tools.codelocator.processer.ICodeLocatorProcessor;
 import com.bytedance.tools.codelocator.receiver.CodeLocatorReceiver;
 import com.bytedance.tools.codelocator.utils.CodeLocatorConstants;
+import com.bytedance.tools.codelocator.utils.ComposeViewUtils;
 import com.bytedance.tools.codelocator.utils.FileUtils;
 import com.bytedance.tools.codelocator.utils.ReflectUtils;
 
@@ -147,6 +148,9 @@ public class CodeLocator {
         }
 
         sApplication = application;
+        if (sGlobalConfig.isEnable()) {
+            ComposeViewUtils.enableSourceInformation(application);
+        }
 
         try {
             sCodeLocatorDir = new File(application.getExternalCacheDir(), CodeLocatorConstants.BASE_DIR_NAME);

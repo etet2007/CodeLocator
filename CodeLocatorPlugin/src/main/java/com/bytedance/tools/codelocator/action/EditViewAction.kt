@@ -29,7 +29,8 @@ class EditViewAction(
     }
 
     override fun isEnable(e: AnActionEvent): Boolean {
-        return DeviceManager.hasAndroidDevice() && codeLocatorWindow.currentSelectView != null && codeLocatorWindow.currentApplication?.isFromSdk == true
+        return DeviceManager.hasAndroidDevice() && codeLocatorWindow.currentSelectView?.isComposeNode == false &&
+            codeLocatorWindow.currentApplication?.isFromSdk == true
     }
 
 }

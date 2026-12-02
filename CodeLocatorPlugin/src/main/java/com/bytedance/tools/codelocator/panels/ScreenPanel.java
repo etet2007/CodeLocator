@@ -4,6 +4,7 @@ import com.bytedance.tools.codelocator.action.MarkViewAction;
 import com.bytedance.tools.codelocator.action.OpenClassAction;
 import com.bytedance.tools.codelocator.action.ShowGrabHistoryAction;
 import com.bytedance.tools.codelocator.action.SimpleAction;
+import com.bytedance.tools.codelocator.compose.ComposeNavigation;
 import com.bytedance.tools.codelocator.device.Device;
 import com.bytedance.tools.codelocator.device.DeviceManager;
 import com.bytedance.tools.codelocator.device.action.*;
@@ -399,7 +400,11 @@ public class ScreenPanel extends JPanel implements ImageObserver {
                     addOrRemoveView(clickedView);
                 } else if (!JComponentUtils.isRightClick(e)) {
                     mCurrentMode = SearchableJTree.MODE_NORMAL;
-                    onClickViewChange(ViewUtils.findClickedView(mActivity, convertX, convertY, isAltDown, getForbidView()));
+                    WView clickedView = ViewUtils.findClickedView(mActivity, convertX, convertY, isAltDown, getForbidView());
+                    onClickViewChange(clickedView);
+                    if (e.getClickCount() == 2 && SwingUtilities.isLeftMouseButton(e)) {
+                        ComposeNavigation.navigate(project, clickedView);
+                    }
                 }
                 if (mOnGetViewListListener != null) {
                     mOnGetViewListListener.onGetViewList(mCurrentMode, mCurrentViewList);

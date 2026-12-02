@@ -361,6 +361,7 @@ public class ActivityUtils {
                         convertViewToWViewInternal(((ViewGroup) androidView).getChildAt(i), null, wView, i);
                 childViews.add(convertView);
             }
+            childViews.addAll(ComposeViewUtils.capture(androidView));
             if (childViews.size() > 0) {
                 wView.setChildren(childViews);
             }

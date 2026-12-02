@@ -42,6 +42,46 @@ public class WView implements Serializable {
     @SerializedName("a")
     private List<WView> mChildren;
 
+    @SerializedName("compose")
+    private Boolean mComposeNode;
+
+    @SerializedName("composeSource")
+    private ComposeSource mComposeSource;
+
+    public static final class ComposeSource implements Serializable {
+        @SerializedName("file")
+        public final String file;
+        @SerializedName("packageHash")
+        public final int packageHash;
+        @SerializedName("offset")
+        public final int offset;
+        @SerializedName("line")
+        public final int line;
+
+        public ComposeSource(String file, int packageHash, int offset, int line) {
+            this.file = file;
+            this.packageHash = packageHash;
+            this.offset = offset;
+            this.line = line;
+        }
+    }
+
+    public boolean isComposeNode() {
+        return Boolean.TRUE.equals(mComposeNode);
+    }
+
+    public void setComposeNode(boolean composeNode) {
+        mComposeNode = composeNode ? Boolean.TRUE : null;
+    }
+
+    public ComposeSource getComposeSource() {
+        return mComposeSource;
+    }
+
+    public void setComposeSource(ComposeSource composeSource) {
+        mComposeSource = composeSource;
+    }
+
     @SerializedName("b")
     private int mTopOffset;
 

@@ -1,5 +1,6 @@
 package com.bytedance.tools.codelocator.panels
 
+import com.bytedance.tools.codelocator.compose.ComposeNavigation
 import com.bytedance.tools.codelocator.listener.OnGetViewListListener
 import com.bytedance.tools.codelocator.listener.OnSelectViewListener
 import com.bytedance.tools.codelocator.listener.OnShiftClickListener
@@ -99,6 +100,11 @@ class ViewTreePanel(val codeLocatorWindow: CodeLocatorWindow) : JPanel(), OnEven
         })
         mJTree!!.addMouseListener(object : MouseAdapter() {
             override fun mouseClicked(e: MouseEvent) {
+                if (e.button == MouseEvent.BUTTON1 && e.clickCount == 2) {
+                    val node = mJTree!!.getPathForLocation(e.x, e.y)?.lastPathComponent as? DefaultMutableTreeNode
+                    ComposeNavigation.navigate(codeLocatorWindow.project, node?.userObject as? WView)
+                    return
+                }
                 if (e.button != MouseEvent.BUTTON3) {
                     return
                 }

@@ -8,6 +8,7 @@ import com.bytedance.tools.codelocator.model.WFragment
 import com.bytedance.tools.codelocator.model.WView
 import com.bytedance.tools.codelocator.action.*
 import com.bytedance.tools.codelocator.action.OpenClassAction.Companion.jumpToClassName
+import com.bytedance.tools.codelocator.compose.ComposeNavigation
 import com.bytedance.tools.codelocator.device.DeviceManager
 import com.bytedance.tools.codelocator.dialog.SendSchemaDialog
 import com.bytedance.tools.codelocator.dialog.UnitConvertDialog
@@ -793,10 +794,24 @@ class CodeLocatorWindow(
     fun showPop(component: Component, x: Int, y: Int, inTree: Boolean) {
         val hasAndroidDevice = DeviceManager.hasAndroidDevice()
         val actionGroup = DefaultActionGroup("listGroup", true)
-        if (!isWindowMode && editViewAction?.enable == true) {
+        val selectedView = currentSelectView
+        if (ComposeNavigation.canNavigate(selectedView)) {
+            actionGroup.add(SimpleAction(
+                ResUtils.getString("compose_jump_to_source"),
+                null,
+                object : OnActionListener {
+                    override fun actionPerformed(e: AnActionEvent) {
+                        ComposeNavigation.navigate(project, selectedView)
+                    }
+                }
+            ))
+        }
+        if (!isWindowMode && selectedView?.isComposeNode == false && editViewAction?.enable == true) {
             actionGroup.add(editViewAction!!)
         }
-        if (!isWindowMode && currentSelectView?.visibility == 'V' && hasAndroidDevice && currentApplication?.isFromSdk == true) {
+        if (!isWindowMode && selectedView?.isComposeNode == false && selectedView.visibility == 'V' &&
+            hasAndroidDevice && currentApplication?.isFromSdk == true
+        ) {
             val viewImageGroup = object : ActionGroup(
                 ResUtils.getString("look_view_image"),
                 ResUtils.getString("look_view_image"),

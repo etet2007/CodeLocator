@@ -61,7 +61,9 @@ dependencies {
     implementation "com.bytedance.tools.codelocator:codelocator-core:2.0.0"
 }
 ```
-If you need to integrate code jump capability, you need to integrate [Lancet](https://github.com/eleme/lancet) first and add the following dependencies
+With the CodeLocator SDK and plugin built from this branch, **Grab** captures Android Views and Compose nodes in one tree from a debuggable app. By default it reads Compose semantics. For a component tree with composable names and source navigation, add `androidx.compose.ui:ui-tooling-data` to the debug configuration at the app's Compose version and retain Compose compiler source information. With the Compose BOM, use `debugImplementation("androidx.compose.ui:ui-tooling-data")`. Rebuild and launch the app after updating the dependencies.
+
+Native View source navigation uses [Lancet](https://github.com/eleme/lancet). Add the following dependencies.
 ```gradle
 dependencies {
     // If it depends on lancet all, it includes all lancet capabilities

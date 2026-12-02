@@ -20,7 +20,7 @@ class GrabViewAction(
     val codeLocatorWindow: CodeLocatorWindow
 ) : BaseAction(
     ResUtils.getString("grab_action_text"),
-    ResUtils.getString("grab_action_text"),
+    ResUtils.getString("grab_action_description"),
     ImageUtils.loadIcon("grab")
 ) {
 

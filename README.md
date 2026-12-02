@@ -66,7 +66,9 @@ dependencies {
     implementation "com.bytedance.tools.codelocator:codelocator-core-support:2.0.0"
 }
 ```
-如果需要集成代码跳转能力, <mark>需要先集成 [Lancet](https://github.com/eleme/lancet)</mark>, 同时添加如下依赖
+使用从此分支构建的 CodeLocator SDK 和插件时，Debug 包可直接通过「抓取」读取同一棵树里的原生 View 和 Compose 节点。默认读取 Compose 语义节点。若需要带 Composable 函数名的组件树及源码跳转，请给 Debug 包添加与项目 Compose 版本一致的 `androidx.compose.ui:ui-tooling-data`，并保留 Compose 编译器的源码信息。已使用 Compose BOM 时，可写成 `debugImplementation("androidx.compose.ui:ui-tooling-data")`。更新依赖后重新构建并启动 App，再在 CodeLocator 中抓取。
+
+原生 View 的代码跳转依赖 [Lancet](https://github.com/eleme/lancet)，集成方式如下。
 ```gradle
 
 apply plugin: 'me.ele.lancet'
